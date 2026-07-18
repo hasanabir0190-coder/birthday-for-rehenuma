@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Happy Birthday Rehenuma</title>
+<style>
+body,html{margin:0;height:100%;font-family:Arial;background:#020617;color:#fff;overflow:hidden}
+.page{display:none;height:100%;padding:24px;box-sizing:border-box;justify-content:center;align-items:center;flex-direction:column;text-align:center}
+.active{display:flex}
+button{padding:12px 22px;border:0;border-radius:30px;background:#ec4899;color:#fff}
+.star{position:fixed;width:2px;height:2px;background:#fff;animation:twinkle 2s infinite}
+@keyframes twinkle{50%{opacity:.2}}
+.moon{position:fixed;right:25px;top:25px;width:80px;height:80px;background:#fff8dc;border-radius:50%;box-shadow:0 0 25px #fff}
+.heart{position:fixed;color:#ff5b9a;animation:up 8s linear infinite}
+@keyframes up{from{transform:translateY(110vh)}to{transform:translateY(-10vh)}}
+</style></head><body>
+<div class='moon'></div>
+<script>
+for(let i=0;i<120;i++){let s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=Math.random()*2+'s';document.body.appendChild(s);}
+for(let i=0;i<18;i++){let h=document.createElement('div');h.className='heart';h.innerHTML='❤';h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*8+'s';document.body.appendChild(h);}
+</script>
+<div id='p1' class='page active'><h1>Happy Birthday Rehenuma ❤️</h1><p>Tonight the stars have a special wish for you.</p><button onclick='go(2)'>Start Journey ✨</button></div>
+<div id='p2' class='page'><h1>🎁 Surprise!</h1><p>You are loved more than words can express.</p><button onclick='go(3)'>Open Gift</button></div>
+<div id='p3' class='page'><h1>🎂 Happy Birthday!</h1><div style='font-size:70px'>🎈🎂🎉</div><p>May your smile shine brighter than every star.</p><button onclick='go(4)'>Read Letter 💌</button></div>
+<div id='p4' class='page'><h1>To Rehenuma 💖</h1><p style='max-width:420px'>Happy Birthday! I hope this year brings you happiness, peace, success, laughter, and countless beautiful memories. Thank you for being someone who makes the world a little brighter. Keep smiling, keep dreaming, and never forget how special you are. Wishing you a day filled with love and joy. ❤️</p><button onclick='go(1)'>Start Again</button></div>
+<script>
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');}
+</script></body></html>
